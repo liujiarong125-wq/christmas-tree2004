@@ -20,6 +20,19 @@ try {
 } catch(err) { window.mediapipeLoadError=err;console.error('[圣诞树] MediaPipe 加载失败',err);const el=document.querySelector('#status');if(el)el.textContent='MediaPipe加载失败：'+err.message+'；3D与鼠标交互仍可用'; }
 const host=document.querySelector('#view'),status=document.querySelector('#status'),video=document.querySelector('#video'),cursor=document.querySelector('#cursor');
 const backgroundMusic=document.querySelector('#backgroundMusic');
+  document.querySelector('#musicToggle').addEventListener('click', async () => {
+  if (backgroundMusic.paused) {
+    try {
+      await backgroundMusic.play();
+      document.querySelector('#musicToggle').textContent = '暂停音乐';
+    } catch (e) {
+      alert('音乐播放失败，请检查网络或音频文件路径');
+    }
+  } else {
+    backgroundMusic.pause();
+    document.querySelector('#musicToggle').textContent = '播放初雪';
+  }
+});
 // 尝试自动播放；若浏览器策略拦截，在用户首次交互后启动循环播放。
 backgroundMusic.play().catch(()=>document.addEventListener('pointerdown',()=>backgroundMusic.play().catch(()=>{}),{once:true}));
 status.textContent="3D 引擎已加载，正在创建粒子树…";
