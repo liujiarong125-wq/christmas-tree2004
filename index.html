@@ -19,7 +19,9 @@ try {
   Hands=window.Hands;if(typeof Hands!=='function')throw new Error('hands.js 已返回，但 window.Hands 未导出');console.info('[MediaPipe] Hands 脚本加载成功');
 } catch(err) { window.mediapipeLoadError=err;console.error('[圣诞树] MediaPipe 加载失败',err);const el=document.querySelector('#status');if(el)el.textContent='MediaPipe加载失败：'+err.message+'；3D与鼠标交互仍可用'; }
 const host=document.querySelector('#view'),status=document.querySelector('#status'),video=document.querySelector('#video'),cursor=document.querySelector('#cursor');
-const backgroundMusic=document.querySelector('#backgroundMusic');
+const backgroundMusic=document.querySelector('#backgroundMusic');document.addEventListener('WeixinJSBridgeReady', () => {
+  backgroundMusic.play().catch(() => {});
+}, false);
   document.querySelector('#musicToggle').addEventListener('click', async () => {
   if (backgroundMusic.paused) {
     try {
