@@ -152,7 +152,7 @@ startButton.addEventListener('click',async()=>{
     video.srcObject=stream;video.style.display='block';await video.play();
     status.textContent='摄像头已开启，正在初始化手势模型…';console.info('[手势调试] 摄像头已开，视频轨道',stream.getVideoTracks().map(t=>t.readyState));
     hands.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.55,minTrackingConfidence:.5});
-    await timeout(hands.initialize(),20000,'手势模型');
+    await timeout(hands.initialize(),60000,'手势模型');
     status.textContent='MediaPipe:已加载｜摄像头:运行中｜未检测到手掌｜关键点:0';let active=true,frameCount=0;
     const sendFrame=async()=>{
       if(!active)return;
