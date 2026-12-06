@@ -15,7 +15,7 @@ let THREE, Hands;
 try { THREE=await timeout(import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'),15000,'Three.js'); } catch(err) { document.querySelector('#status').textContent=err.message+'；无法显示3D场景，请检查网络后刷新'; throw err; }
 // hands.js 是经典 UMD 脚本，不是 ES module；用 script 标签加载后从 window.Hands 取构造器。
 try {
-  await timeout(new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';script.crossOrigin='anonymous';script.onload=resolve;script.onerror=()=>reject(new Error('jsDelivr 请求 hands.js 失败（网络/CORS）'));document.head.appendChild(script);}),20000,'MediaPipe Hands 脚本');
+  await timeout(new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://fastly.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';script.crossOrigin='anonymous';script.onload=resolve;script.onerror=()=>reject(new Error('jsDelivr 请求 hands.js 失败（网络/CORS）'));document.head.appendChild(script);}),20000,'MediaPipe Hands 脚本');
   Hands=window.Hands;if(typeof Hands!=='function')throw new Error('hands.js 已返回，但 window.Hands 未导出');console.info('[MediaPipe] Hands 脚本加载成功');
 } catch(err) { window.mediapipeLoadError=err;console.error('[圣诞树] MediaPipe 加载失败',err);const el=document.querySelector('#status');if(el)el.textContent='MediaPipe加载失败：'+err.message+'；3D与鼠标交互仍可用'; }
 const host=document.querySelector('#view'),status=document.querySelector('#status'),video=document.querySelector('#video'),cursor=document.querySelector('#cursor');
@@ -110,7 +110,7 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 // 鼠标滚轮作为树体尺寸备用控制，限制缩放范围并与手势缓动目标共用。
 renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();targetScale=THREE.MathUtils.clamp(targetScale+(e.deltaY<0?.06:-.06),.78,1.32)},{passive:false});
 // MediaPipe 21 点手骨架：指尖高于指根表示伸直；拇指以横向距离判断
-let hands=null;if(Hands){hands=new Hands({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${f}`});hands.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.55});}else{status.textContent='3D就绪，手势组件加载失败；可用鼠标';}
+let hands=null;if(Hands){hands=new Hands({locateFile:f=>`https://fastly.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${f}`});hands.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.55});}else{status.textContent='3D就绪，手势组件加载失败；可用鼠标';}
 if(hands) hands.onResults(res=>{
   const sets=res.multiHandLandmarks||[],labels=res.multiHandedness||[];
   if(!sets.length){hasHand=false;spread=false;handSpread=0;handDepth=0;handTargetX=0;handTargetY=0;handTargetRot=0;targetScale=1;openFrames=0;fistFrames=0;status.textContent='未检测到手掌';cursor.style.display='none';console.debug('[手势调试] 本帧未检测到手掌');return;}
